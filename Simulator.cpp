@@ -1,7 +1,7 @@
 #include "Simulator.hpp"
 
-#include "visualizer/bitmap.hpp"
-#include "visualizer/GifFile.hpp"
+#include "bitmap.hpp"
+#include "GifFile.hpp"
 
 #include <cstddef>
 #include <cstdint>
