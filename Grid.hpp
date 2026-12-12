@@ -33,7 +33,3 @@ public:
   void clear();
   void resize(int new_size);
 };
-
-#include "Grid.tpp"
-
-#endif
