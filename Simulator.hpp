@@ -62,6 +62,8 @@ private:
       void update_acorn(Location loc);
       void update_squirrel(Location loc);
       void update_fox(Location loc);
+      bool in_bounds(Location loc) const;
+      void update_mover(Location loc, AgentType food);
 };
 
 #endif

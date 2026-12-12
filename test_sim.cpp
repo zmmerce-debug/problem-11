@@ -440,3 +440,32 @@ TEST_CASE("Simulator: the whole park", "[simulator]")
 }
 
 // TODO: Your test cases here (Section 5 of the problem statement)
+TEST_CASE("Acorn energize adds sun")
+{
+  Acorn a(0);
+  a.energize(0);  REQUIRE(a.get_energy() == 5);
+  a.energize(10); REQUIRE(a.get_energy() == 20);
+  REQUIRE(a.act()); REQUIRE(a.get_energy() == 0);
+  REQUIRE(a.action() == UP);
+}
+
+TEST_CASE("Fox floor at zero")
+{
+  Fox f(3);
+  REQUIRE(f.act());
+  REQUIRE(f.get_energy() == 0);
+  REQUIRE_FALSE(f.can_act());
+  REQUIRE_FALSE(f.act());
+}
+
+TEST_CASE("Simulator done and set")
+{
+  Simulator si(3);
+  REQUIRE(si.done());
+  REQUIRE(si.set(Location{0, 0}, ACORN));
+  REQUIRE_FALSE(si.set(Location{0, 0}, FOX));
+  REQUIRE_FALSE(si.set(Location{1, 1}, NONE));
+  REQUIRE(si.done());
+  si.set(Location{1, 1}, SQUL);
+  REQUIRE_FALSE(si.done());
+}
