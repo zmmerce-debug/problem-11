@@ -1,11 +1,11 @@
 #include "Simulator.hpp"
 
-#include "bitmap.hpp"
-#include "GifFile.hpp"
+#include "visualizer/bitmap.hpp"
+#include "visualizer/GifFile.hpp"
 
 #include <cstddef>
-#include <cstdint>
-#include <cstdlib>
+#include <cstdint>   // uint8_t in export_image
+#include <cstdlib>   // std::abs
 #include <ostream>
 #include <string>
 #include <vector>
