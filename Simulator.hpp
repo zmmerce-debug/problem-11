@@ -47,9 +47,9 @@ public:
       Returns false if steps is negative, the grid is larger than 100 x 100, or out cannot be written.
       */
       bool export_trace(std::ostream &out, int steps);
-
-private:
       Grid<Agent> simgrid;
+private:
+      
       Location loc_from_direction(Location loc, Direction dir);
       void update_acorn(Location loc);
       void update_squirrel(Location loc);
