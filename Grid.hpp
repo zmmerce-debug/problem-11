@@ -1,6 +1,10 @@
 #ifndef GRID_HPP
 #define GRID_HPP
 
+#include "Grid.tpp"
+
+#endif
+
 struct Location
 {
   int row;
