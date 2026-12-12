@@ -7,7 +7,7 @@ class Fox : public Agent
 {
 private:
   int energy;
-  int dir_index;   // position in the UP, UP, UP, LEFT sequence
+  int dir_index; // position in the UP, UP, UP, LEFT sequence
 
 public:
   static const int MOVES;

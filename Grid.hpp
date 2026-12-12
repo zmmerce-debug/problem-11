@@ -12,7 +12,7 @@ class Grid
 {
 private:
   int size;
-  T **data;          // was int **
+  T **data; // flat array of size*size pointers, index = row * size + col
 
 public:
   static const int DEFAULT_SIZE;
@@ -23,13 +23,13 @@ public:
   Grid operator=(const Grid &g) = delete;
   ~Grid();
   int get_size() const;
-  T *get_cell(Location loc) const;       // was int *
-  void set_cell(Location loc, T *val);   // was int *
+  T *get_cell(Location loc) const;
+  void set_cell(Location loc, T *val);
   bool move(Location from, Location to);
   void clear();
   void resize(int new_size);
 };
 
-#include "Grid.tpp"   // just above #endif
+#include "Grid.tpp"
 
 #endif

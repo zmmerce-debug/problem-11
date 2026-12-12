@@ -31,19 +31,78 @@ Location Simulator::loc_from_direction(Location loc, Direction dir)
   return newloc;
 }
 
+// A location outside the grid counts as occupied, so check bounds before asking the Grid.
+bool Simulator::in_bounds(Location loc) const
+{
+  return loc.row >= 0 && loc.col >= 0 &&
+         loc.row < simgrid.get_size() && loc.col < simgrid.get_size();
+}
+
 void Simulator::update_acorn(Location loc)
 {
-  // TODO
+  Agent *a = simgrid.get_cell(loc);
+  if (!a->can_act())
+  {
+    a->energize(0); // photosynthesize
+    return;
+  }
+  // Try each growth direction at most once, starting from the saved one.
+  for (int i = 0; i < Acorn::MOVES; i++)
+  {
+    Location target = loc_from_direction(loc, a->action());
+    if (in_bounds(target) && simgrid.get_cell(target) == nullptr)
+    {
+      set(target, ACORN); // new acorn starts with PHOTO_ENERGY
+      a->act();           // pays GROW_ENERGY and advances the direction
+      return;
+    }
+    a->next_action();
+  }
+  // No free neighbor: do nothing and keep the energy.
+}
+
+// Shared by squirrel and fox. They differ only in what they eat:
+// everything that is not empty or food blocks the mover.
+void Simulator::update_mover(Location loc, AgentType food)
+{
+  Agent *a = simgrid.get_cell(loc);
+  if (!a->can_act()) // 0 energy: died
+  {
+    remove(loc);
+    return;
+  }
+  int tries = (a->get_type() == FOX) ? Fox::MOVES : Squirrel::MOVES;
+  for (int i = 0; i < tries; i++)
+  {
+    Location target = loc_from_direction(loc, a->action());
+    if (in_bounds(target))
+    {
+      Agent *t = simgrid.get_cell(target);
+      if (t == nullptr || t->get_type() == food)
+      {
+        if (t != nullptr)
+        {
+          a->energize(t->get_energy()); // read the meal's energy before removing it
+          remove(target);
+        }
+        simgrid.move(loc, target);
+        a->act(); // pay move energy and advance the direction
+        return;
+      }
+    }
+    a->next_action();
+  }
+  a->act(); // stuck: stays in place but still pays
 }
 
 void Simulator::update_squirrel(Location loc)
 {
-  // TODO
+  update_mover(loc, ACORN);
 }
 
 void Simulator::update_fox(Location loc)
 {
-  // TODO
+  update_mover(loc, SQUL);
 }
 
 // Public methods.
@@ -63,19 +122,49 @@ int Simulator::size() const
 
 AgentType Simulator::get_type(Location loc) const
 {
-  // TODO
-  return NONE;
+  Agent *a = simgrid.get_cell(loc);
+  return a == nullptr ? NONE : a->get_type();
 }
 
 bool Simulator::set(Location loc, AgentType atype)
 {
-  // TODO
-  return false;
+  if (atype == NONE || simgrid.get_cell(loc) != nullptr)
+  {
+    return false;
+  }
+  Agent *a = nullptr;
+  switch (atype)
+  {
+  case ACORN:
+    a = new Acorn();
+    break;
+  case SQUL:
+    a = new Squirrel();
+    break;
+  case FOX:
+    a = new Fox();
+    break;
+  default:
+    return false;
+  }
+  simgrid.set_cell(loc, a);
+  return true;
 }
 
 bool Simulator::done() const
 {
-  // TODO
+  int size = simgrid.get_size();
+  for (int r = 0; r < size; r++)
+  {
+    for (int c = 0; c < size; c++)
+    {
+      Agent *a = simgrid.get_cell(Location{r, c});
+      if (a != nullptr && a->get_type() != ACORN)
+      {
+        return false;
+      }
+    }
+  }
   return true;
 }
 

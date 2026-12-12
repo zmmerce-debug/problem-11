@@ -3,22 +3,12 @@
 
 #include "Agent.hpp"
 
-/*
-TODO (Milestone 2, Step 2a of the problem statement)
-  1. Acorn.hpp: add the private members you need under "private:".
-  2. Acorn.cpp: write every method body marked TODO:
-       constructors:  Acorn(), Acorn(int e)
-       getters:       get_type, get_energy
-       energy:        energize
-       direction:     action, next_action
-       acting:        can_act, act
-*/
 class Acorn : public Agent
 {
 private:
   int energy;
-    int dir_index;                
-    static const Direction SEQUENCE[4];
+  int dir_index; // position in the LEFT, UP, RIGHT, DOWN sequence
+
 public:
   static const int PHOTO_ENERGY;
   static const int GROW_ENERGY;
